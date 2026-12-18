@@ -129,9 +129,11 @@ public abstract class BtNode<TContext>
     /// Computes the node's status for this tick. Must NEVER write its own <c>Status</c> (it
     /// may write its own <c>Cursor</c>/<c>Stamp</c> and its children's slots).
     /// </summary>
+    [FramePath]
     protected abstract TickResult Update(Span<NodeState> s, in TContext ctx);
 
     /// <summary>Fires after <see cref="Update"/> when the node completes. May reset children.</summary>
+    [FramePath]
     protected virtual void OnTerminate(Span<NodeState> s, TickResult status, in TContext ctx) { }
 
     /// <summary>
@@ -140,6 +142,7 @@ public abstract class BtNode<TContext>
     /// children stays consistent without overriding; an override that adds its own cleanup should
     /// call <c>base.DoReset</c> unless it resets its children itself.
     /// </summary>
+    [FramePath]
     protected virtual void DoReset(Span<NodeState> s, in TContext ctx)
     {
         // Without this a custom composite that forgets to override leaves children non-Fresh under

@@ -9,5 +9,6 @@ namespace Tralys.BehaviorTree;
 public interface IClock
 {
     /// <summary>Current logical time in milliseconds. Monotonic, <c>&gt;= 0</c>.</summary>
+    [FramePath]
     long NowMs { get; }
 }

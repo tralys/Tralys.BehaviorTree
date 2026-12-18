@@ -43,7 +43,7 @@ public sealed class RecoveryResetTests
             throw new Boom();
 
         protected override void DoReset(Span<NodeState> s, in RecordingClock ctx) =>
-            ctx.Release($"{Name}:reset");
+            ctx.Release(Name, "reset");
     }
 
     private sealed class ThrowingResetLeaf : LeafNode<RecordingClock>
@@ -344,7 +344,11 @@ public sealed class RecoveryResetTests
         var n = Bt.For<RecordingClock>();
         var untouched = new AcquireThenThrowLeaf("untouched");
         var tree = n.Build(
-            n.Selector("root", n.Sequence("taken", n.Do("ok", Succeed)), n.Sequence("skipped", untouched))
+            n.Selector(
+                "root",
+                n.Sequence("taken", n.Do("ok", Succeed)),
+                n.Sequence("skipped", untouched)
+            )
         );
         var pool = new BehaviorTreePool<RecordingClock>(tree, 1);
         var clock = new RecordingClock();

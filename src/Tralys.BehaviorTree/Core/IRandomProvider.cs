@@ -9,8 +9,10 @@ namespace Tralys.BehaviorTree;
 public interface IRandomProvider
 {
     /// <summary>A random double in <c>[0, 1)</c>.</summary>
+    [FramePath]
     double NextDouble();
 
     /// <summary>A random non-negative integer in <c>[0, maxExclusive)</c>.</summary>
+    [FramePath]
     int Next(int maxExclusive);
 }

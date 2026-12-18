@@ -5,6 +5,17 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Every hook a tree calls while it ticks is a frame path of Tralys.Analyzers 0.3: a lambda or method group converted to
+  `LeafAction`, `LeafPredicate`, `LeafEffect`, `StatefulAction`, `ClockSelector`, `DurationOf`, `CountOf`,
+  `IterationHook`, `FailureHandler`, `CompletionHandler` or `RandomSource`, an override of `BtNode.Update`,
+  `OnTerminate` or `DoReset` or of `PollingLeaf.Begin`, `Poll`, `OnTimeout` or `Cancel`, and an implementation of
+  `IClock.NowMs` or `IRandomProvider`. In a project that uses Tralys.Analyzers, what they and the members of their
+  assembly they call allocate fails the build (TRA0008–TRA0013); a hook that runs only once marks itself `[ColdPath]`.
+
 ## [0.8.0] - 2026-11-23
 
 ### Changed

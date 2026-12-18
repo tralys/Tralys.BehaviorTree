@@ -43,6 +43,6 @@ public sealed class CleanupLeaf : LeafNode<RecordingClock>
         }
 
         st.Cursor &= ~AcquiredFlag;
-        ctx.Release($"{_resource}:{via}");
+        ctx.Release(_resource, via);
     }
 }

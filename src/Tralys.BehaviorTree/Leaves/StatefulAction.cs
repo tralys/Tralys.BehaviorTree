@@ -11,5 +11,6 @@ namespace Tralys.BehaviorTree;
 /// Like <see cref="Do{TContext}"/>, the delegate must capture nothing — use a <c>static</c>
 /// lambda or a method group — because one node instance is shared by every agent.
 /// </remarks>
+[FramePath]
 public delegate TickResult StatefulAction<TContext>(in TContext ctx, ref int cursor, ref long stamp)
     where TContext : IClock;

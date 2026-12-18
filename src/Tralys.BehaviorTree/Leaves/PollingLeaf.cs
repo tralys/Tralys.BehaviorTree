@@ -39,12 +39,15 @@ public abstract class PollingLeaf<TContext> : LeafNode<TContext>
     /// Starts the work, once per activation. Success proceeds to <see cref="Poll"/> on the same
     /// tick; Running yields the tick; Failure aborts without polling.
     /// </summary>
+    [FramePath]
     protected abstract TickResult Begin(Span<NodeState> s, in TContext ctx);
 
     /// <summary>Reports whether the started work has landed. Running keeps the deadline counting.</summary>
+    [FramePath]
     protected abstract TickResult Poll(Span<NodeState> s, in TContext ctx);
 
     /// <summary>What the leaf reports once the deadline passes with the work still outstanding.</summary>
+    [FramePath]
     protected virtual TickResult OnTimeout(Span<NodeState> s, in TContext ctx) =>
         TickResult.Failure;
 
@@ -53,6 +56,7 @@ public abstract class PollingLeaf<TContext> : LeafNode<TContext>
     /// to finish, or when the deadline ends it with the work still outstanding — so a subclass that
     /// also releases in <see cref="OnTimeout"/> is called twice. Must be idempotent.
     /// </summary>
+    [FramePath]
     protected virtual void Cancel(Span<NodeState> s, in TContext ctx) { }
 
     /// <summary>
@@ -70,7 +74,9 @@ public abstract class PollingLeaf<TContext> : LeafNode<TContext>
         ArgumentOutOfRangeException.ThrowIfNegative(value);
 
         ref var st = ref s[Id];
-        st.Cursor = (int)(((uint)value << ScratchShift) | (uint)(st.Cursor & NodeScratch.BegunFlag));
+        st.Cursor = (int)(
+            ((uint)value << ScratchShift) | (uint)(st.Cursor & NodeScratch.BegunFlag)
+        );
     }
 
     protected sealed override TickResult Update(Span<NodeState> s, in TContext ctx)

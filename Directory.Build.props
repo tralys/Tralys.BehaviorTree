@@ -9,6 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Tralys.Analyzers" Version="0.1.0" PrivateAssets="all" />
+    <PackageReference Include="Tralys.Analyzers" Version="0.3.0-dev.ga7a90ad615.de90ec5c834" PrivateAssets="all" />
   </ItemGroup>
 </Project>

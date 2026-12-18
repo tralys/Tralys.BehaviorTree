@@ -1,3 +1,5 @@
+using Tralys.Analyzers;
+
 namespace Tralys.BehaviorTree.Tests.Doubles;
 
 /// <summary>
@@ -13,5 +15,6 @@ public sealed class RecordingClock : IClock
 
     public void Advance(long ms) => NowMs += ms;
 
-    public void Release(string what) => Released.Add(what);
+    [ColdPath]
+    public void Release(string resource, string via) => Released.Add($"{resource}:{via}");
 }

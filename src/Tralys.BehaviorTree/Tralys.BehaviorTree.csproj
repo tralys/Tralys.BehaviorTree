@@ -6,6 +6,7 @@
 
     <!-- Package identity -->
     <PackageId>Tralys.BehaviorTree</PackageId>
+    <VersionPrefix>0.8.1</VersionPrefix>
     <Authors>vrimar</Authors>
     <Company>vrimar</Company>
     <Description>Zero/low-allocation behavior tree library: one shared immutable tree per archetype, one compact NodeState[] per agent, 0 B per tick.</Description>

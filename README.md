@@ -21,6 +21,10 @@ Node construction runs once per archetype, at build time. Leaf delegates must ca
 or method groups). That rule is about correctness as well as allocation: a node is shared by every agent, so a
 closure over one agent's state would leak it to all of them.
 
+The hooks a tick calls are frame paths of [Tralys.Analyzers](https://www.nuget.org/packages/Tralys.Analyzers): the leaf
+delegates, the node overrides, the clock and the random provider. In a project that uses it, what a hook allocates fails
+the build.
+
 ## Authoring
 
 ```csharp
